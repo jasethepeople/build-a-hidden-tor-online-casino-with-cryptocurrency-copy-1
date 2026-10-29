@@ -1,0 +1,29 @@
+[Unit]
+Description=Crypto Casino Flask Backend
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/casino-backend
+Environment=PATH=/home/ubuntu/casino-backend/venv/bin
+Environment=PYTHONPATH=/home/ubuntu/casino-backend
+ExecStart=/home/ubuntu/casino-backend/venv/bin/python3 src/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=crypto-casino
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/home/ubuntu/casino-backend
+
+[Install]
+WantedBy=multi-user.target
+

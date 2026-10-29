@@ -1,0 +1,27 @@
+# Crypto Casino Onion Service Configuration
+
+# Hidden Service for Crypto Casino
+HiddenServiceDir /var/lib/tor/crypto_casino/
+HiddenServicePort 80 127.0.0.1:5000
+
+# Additional security settings
+HiddenServiceVersion 3
+HiddenServiceMaxStreams 10
+HiddenServiceMaxStreamsCloseCircuit 1
+
+# Security hardening
+SocksPort 0
+ControlPort 0
+CookieAuthentication 0
+DataDirectory /var/lib/tor
+Log notice file /var/log/tor/tor.log
+
+# Disable client connections (server only)
+SocksPolicy reject *
+
+# Additional privacy settings
+ExitPolicy reject *:*
+ExitRelay 0
+RelayBandwidthRate 0
+RelayBandwidthBurst 0
+
